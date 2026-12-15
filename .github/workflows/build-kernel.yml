@@ -224,6 +224,7 @@ jobs:
           for f in fs/notify/fdinfo.c fs/readdir.c; do
             curl -fsSL --retry 3 "https://raw.githubusercontent.com/ChopinKernels/android_kernel_chopin_android_T/T/${f}" -o "${WORKSPACE}/android-kernel/${f}"
           done
+          sed -i '1i #ifdef CONFIG_KSU_SUSFS_SUS_MOUNT\n#include <linux/susfs_def.h>\n#endif' "${WORKSPACE}/android-kernel/fs/notify/fdinfo.c"
           python3 "${WORKSPACE}/fix_susfs.py"
           python3 "${WORKSPACE}/susfs_414_compat.py"
 
