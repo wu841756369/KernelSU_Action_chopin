@@ -225,6 +225,7 @@ jobs:
             curl -fsSL --retry 3 "https://raw.githubusercontent.com/wu841756369/KernelSU_Action_chopin/main/patches/vendor/$(basename ${f})" -o "${WORKSPACE}/android-kernel/${f}"
           done
           sed -i '1i #ifdef CONFIG_KSU_SUSFS_SUS_MOUNT\n#include <linux/susfs_def.h>\n#endif' "${WORKSPACE}/android-kernel/fs/notify/fdinfo.c"
+          find "${WORKSPACE}/android-kernel" -name '*.rej' -type f -delete
           python3 "${WORKSPACE}/fix_susfs.py"
           python3 "${WORKSPACE}/susfs_414_compat.py"
 
