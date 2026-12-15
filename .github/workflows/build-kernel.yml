@@ -216,13 +216,13 @@ jobs:
         run: |
           cd "${WORKSPACE}"
           for f in susfs_414_compat.py fix_susfs.py; do
-            curl -fsSL --retry 3 "https://raw.githubusercontent.com/wu841756369/chopin-sukisu-ultra-kernel/bootable-susfs/Patches/${f}" -o "${WORKSPACE}/${f}"
+            curl -fsSL --retry 3 "https://raw.githubusercontent.com/wu841756369/KernelSU_Action_chopin/main/patches/${f}" -o "${WORKSPACE}/${f}"
           done
           cd "${WORKSPACE}/android-kernel"
           # Restore vendor-original files whose SUSFS hunks were force-applied
           # with fuzz by the generic patcher (they reference 5.x-only helpers).
           for f in fs/notify/fdinfo.c fs/readdir.c; do
-            curl -fsSL --retry 3 "https://raw.githubusercontent.com/ChopinKernels/android_kernel_chopin_android_T/T/${f}" -o "${WORKSPACE}/android-kernel/${f}"
+            curl -fsSL --retry 3 "https://raw.githubusercontent.com/wu841756369/KernelSU_Action_chopin/main/patches/vendor/${f}" -o "${WORKSPACE}/android-kernel/${f}"
           done
           sed -i '1i #ifdef CONFIG_KSU_SUSFS_SUS_MOUNT\n#include <linux/susfs_def.h>\n#endif' "${WORKSPACE}/android-kernel/fs/notify/fdinfo.c"
           python3 "${WORKSPACE}/fix_susfs.py"
