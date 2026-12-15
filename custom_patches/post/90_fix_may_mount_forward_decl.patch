@@ -1,0 +1,12 @@
+diff --git a/fs/namespace.c b/fs/namespace.c
+--- a/fs/namespace.c
++++ b/fs/namespace.c
+@@ -29,6 +29,9 @@
+ #include "pnode.h"
+ #include "internal.h"
+ 
++/* SukiSU/SUSFS hook patches may call may_mount() before its definition. */
++static inline bool may_mount(void);
++
+ /* Maximum number of mounts in a mount namespace */
+ unsigned int sysctl_mount_max __read_mostly = 100000;
