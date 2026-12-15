@@ -229,6 +229,8 @@ jobs:
           find "${WORKSPACE}/android-kernel" -name '*.rej' -type f -delete
           python3 "${WORKSPACE}/fix_susfs.py"
           python3 "${WORKSPACE}/susfs_414_compat.py"
+          # New SukiSU supercall passes void **arg; SUSFS 1.5.5 wants struct *.
+          sed -i -E 's/(susfs_(add_sus_path|add_sus_kstat|update_sus_kstat|set_uname))\(arg\)/\1((void *)arg)/g' "${WORKSPACE}/android-kernel/drivers/kernelsu/supercall/supercall.c"
 
       - name: Cache ccache
         if: env.ENABLE_CCACHE == 'true' && env.DRY_RUN != 'true'
