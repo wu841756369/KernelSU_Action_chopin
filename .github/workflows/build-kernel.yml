@@ -214,8 +214,12 @@ jobs:
       - name: SUSFS 1.5.5 compatibility for SukiSU (kernel 4.14)
         if: env.ENABLE_SUSFS == 'true'
         run: |
-          curl -fsSL --retry 3 "https://raw.githubusercontent.com/wu841756369/chopin-sukisu-ultra-kernel/bootable-susfs/Patches/susfs_414_compat.py" -o "${WORKSPACE}/susfs_414_compat.py"
+          cd "${WORKSPACE}"
+          for f in susfs_414_compat.py fix_susfs.py; do
+            curl -fsSL --retry 3 "https://raw.githubusercontent.com/wu841756369/chopin-sukisu-ultra-kernel/bootable-susfs/Patches/${f}" -o "${WORKSPACE}/${f}"
+          done
           cd "${WORKSPACE}/android-kernel"
+          python3 "${WORKSPACE}/fix_susfs.py"
           python3 "${WORKSPACE}/susfs_414_compat.py"
 
       - name: Cache ccache
